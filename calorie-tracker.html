@@ -2841,24 +2841,29 @@
     .pie-segment {
       animation: pie-spin 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
     }
+
     .btn-google {
-  width: 100%; padding: 12px;
-  background: var(--black3);
-  border: 1px solid var(--black4);
-  border-radius: var(--radius);
-  color: var(--white);
-  font-family: var(--font-th);
-  font-size: 15px;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  transition: all 0.25s;
-}
-.btn-google:hover {
-  border-color: #4285F4;
-  box-shadow: 0 0 20px rgba(66,133,244,0.2);
-  transform: translateY(-1px);
-}
-  
+      width: 100%;
+      padding: 12px;
+      background: var(--black3);
+      border: 1px solid var(--black4);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-family: var(--font-th);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s;
+    }
+
+    .btn-google:hover {
+      border-color: #4285F4;
+      box-shadow: 0 0 20px rgba(66, 133, 244, 0.2);
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 
@@ -3552,7 +3557,8 @@
           <div>
             <div class="chart-title">แคลอรีรายวัน</div>
             <div style="font-family:var(--font-th);font-size:12px;color:var(--white3);margin-top:2px">เทียบกับเป้าหมาย
-              <span id="chart-goal-label" style="color:var(--red)">—</span> kcal</div>
+              <span id="chart-goal-label" style="color:var(--red)">—</span> kcal
+            </div>
           </div>
           <div class="chart-avg">
             <div class="chart-avg-val" id="chart-avg">—</div>
@@ -4566,58 +4572,58 @@
 
     /* ── AI SCAN ── */
     async function handleAIImage(input) {
-  if (!input.files[0]) return;
-  const file = input.files[0];
+      if (!input.files[0]) return;
+      const file = input.files[0];
 
-  document.getElementById('ai-result').classList.remove('visible');
-  document.getElementById('ai-loading').classList.add('visible');
+      document.getElementById('ai-result').classList.remove('visible');
+      document.getElementById('ai-loading').classList.add('visible');
 
-  try {
-    const LOGMEAL_API_KEY = 'aia88977127db0419964878ceaf69d0f4599bba09f';
+      try {
+        const LOGMEAL_API_KEY = 'aia88977127db0419964878ceaf69d0f4599bba09f';
 
-    // Step 1: อัปโหลดรูป
-    const formData = new FormData();
-    formData.append('image', file);
+        // Step 1: อัปโหลดรูป
+        const formData = new FormData();
+        formData.append('image', file);
 
-    const uploadRes = await fetch('https://api.logmeal.com/v2/image/segmentation/complete', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + LOGMEAL_API_KEY },
-      body: formData
-    });
-    const uploadData = await uploadRes.json();
-    const imageId = uploadData.imageId;
+        const uploadRes = await fetch('https://api.logmeal.com/v2/image/segmentation/complete', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + LOGMEAL_API_KEY },
+          body: formData
+        });
+        const uploadData = await uploadRes.json();
+        const imageId = uploadData.imageId;
 
-    // Step 2: ดึงข้อมูลโภชนาการ
-    const nutriRes = await fetch('https://api.logmeal.com/v2/recipe/nutritional/info', {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + LOGMEAL_API_KEY,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ imageId })
-    });
-    const nutriData = await nutriRes.json();
+        // Step 2: ดึงข้อมูลโภชนาการ
+        const nutriRes = await fetch('https://api.logmeal.com/v2/recipe/nutritional/info', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + LOGMEAL_API_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ imageId })
+        });
+        const nutriData = await nutriRes.json();
 
-    const foodName = uploadData.segmentation_results?.[0]?.recognition_results?.[0]?.name || 'อาหาร';
-    const nutrition = nutriData.nutritional_info?.totalNutritionalContent;
+        const foodName = uploadData.segmentation_results?.[0]?.recognition_results?.[0]?.name || 'อาหาร';
+        const nutrition = nutriData.nutritional_info?.totalNutritionalContent;
 
-    showAIResult({
-      name: foodName,
-      cal: Math.round(nutrition?.calories || 0),
-      carbs: Math.round(nutrition?.carbohydrates || 0),
-      protein: Math.round(nutrition?.proteins || 0),
-      fat: Math.round(nutrition?.fat || 0),
-      note: 'วิเคราะห์โดย Logmeal AI'
-    });
+        showAIResult({
+          name: foodName,
+          cal: Math.round(nutrition?.calories || 0),
+          carbs: Math.round(nutrition?.carbohydrates || 0),
+          protein: Math.round(nutrition?.proteins || 0),
+          fat: Math.round(nutrition?.fat || 0),
+          note: 'วิเคราะห์โดย Logmeal AI'
+        });
 
-  } catch (err) {
-    showAIResult({
-      name: 'วิเคราะห์ไม่ได้',
-      cal: 0, carbs: 0, protein: 0, fat: 0,
-      note: 'เกิดข้อผิดพลาด: ' + err.message
-    });
-  }
-}
+      } catch (err) {
+        showAIResult({
+          name: 'วิเคราะห์ไม่ได้',
+          cal: 0, carbs: 0, protein: 0, fat: 0,
+          note: 'เกิดข้อผิดพลาด: ' + err.message
+        });
+      }
+    }
 
     /* ══════════════════════════════════════
        ACTIVITY MODAL
@@ -5275,29 +5281,29 @@
       if (nav && dash) dash.appendChild(nav);
     };
     async function handleGoogleLogin(e) {
-  addRipple(e.currentTarget, e);
-  try {
-    const result = await window.fbSignInWithPopup(window.auth, window.fbGoogleProvider);
-    const user = result.user;
-    state.profile.displayName = user.displayName;
-    state.profile.email = user.email;
-    state.user = user;
+      addRipple(e.currentTarget, e);
+      try {
+        const result = await window.fbSignInWithPopup(window.auth, window.fbGoogleProvider);
+        const user = result.user;
+        state.profile.displayName = user.displayName;
+        state.profile.email = user.email;
+        state.user = user;
 
-    const hasProfile = localStorage.getItem('kcal_profile');
-    if (hasProfile) {
-      state.profile = { ...JSON.parse(hasProfile), displayName: user.displayName, email: user.email };
-      loadMealsFromStorage();
-      loadWaterFromStorage();
-      showScreen('screen-dashboard');
-      initDashboard();
-    } else {
-      localStorage.setItem('kcal_profile', JSON.stringify(state.profile));
-      showScreen('screen-onboard');
+        const hasProfile = localStorage.getItem('kcal_profile');
+        if (hasProfile) {
+          state.profile = { ...JSON.parse(hasProfile), displayName: user.displayName, email: user.email };
+          loadMealsFromStorage();
+          loadWaterFromStorage();
+          showScreen('screen-dashboard');
+          initDashboard();
+        } else {
+          localStorage.setItem('kcal_profile', JSON.stringify(state.profile));
+          showScreen('screen-onboard');
+        }
+      } catch (err) {
+        showToast('❌ เข้าสู่ระบบไม่สำเร็จ: ' + err.message);
+      }
     }
-  } catch (err) {
-    showToast('❌ เข้าสู่ระบบไม่สำเร็จ: ' + err.message);
-  }
-}
   </script>
 </body>
 
